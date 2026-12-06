@@ -33,9 +33,9 @@ void HA::heapallocator::my_malloc(size_t size) {
     node -> size = size + sizeof(Header);
     node -> start_address = first_fit_index;
 
-    std :: cout << "Start Address " << static_cast<std::int16_t>(node -> start_address) << "\n\n\n";
 
     buffer_list -> insert(node);
+    std :: cout << "Start Address " << static_cast<std::int16_t>(node -> start_address) << "\n\n\n";
 
 
     std::cout << "Block of size " << size << " successfully allocated. \n";

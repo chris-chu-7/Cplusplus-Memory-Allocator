@@ -66,6 +66,7 @@ void LinkedList::remove(uint16_t index){
         curr = curr -> next;
         head = curr; 
         delete to_delete; //memory management 
+        to_delete = nullptr;
         return;
     }
 
@@ -74,6 +75,7 @@ void LinkedList::remove(uint16_t index){
         to_delete = curr;
         curr = prev; 
         delete to_delete; 
+        to_delete = nullptr; 
         curr -> next = nullptr;
         return; 
     }
@@ -87,6 +89,7 @@ void LinkedList::remove(uint16_t index){
         to_delete = curr;
         prev -> next = prev -> next -> next; 
         delete to_delete; 
+        to_delete = nullptr;
         curr = prev -> next; 
     }
 
@@ -125,6 +128,9 @@ uint16_t LinkedList::findFirstFit(int list_size) {
     std::cout << "Finding First Block that fits ... \n  ";
 
     std::cout << "[TRACKING] findFirstFit is executing inside LinkedList address: " << this << "\n";
+
+    std::cout << "[TRACKING] findFirstFit head address is the following: " << head << "\n";
+
     Header* curr = head; 
   /*
     if ((curr ->next == nullptr) && (curr -> is_free == true)) {
@@ -136,9 +142,11 @@ uint16_t LinkedList::findFirstFit(int list_size) {
     while(curr != nullptr) {
         // if the size is greater than padding + data size return the index 
         if((curr -> is_free == true) && (curr -> size > (sizeof(Header) + list_size))){
+            std::cout << "\n\nCurrent Start Address: " << curr->start_address << "\n\n";
             return curr->start_address;
         }
         curr = curr-> next;
+        std::cout<< "\n\n\n\n" << " NEW CURR ADDRESS " << curr <<  " With Start Address " << curr->start_address << "\n\n\n\n";
 
     }
 
