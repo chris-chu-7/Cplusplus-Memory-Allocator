@@ -145,6 +145,7 @@ uint16_t LinkedList::findFirstFit(int list_size) {
             std::cout << "\n\nCurrent Start Address: " << curr->start_address << "\n\n";
             return curr->start_address;
         }
+        curr->next->start_address = curr->start_address + curr->size; 
         curr = curr-> next;
         std::cout<< "\n\n\n\n" << " NEW CURR ADDRESS " << curr <<  " With Start Address " << curr->start_address << "\n\n\n\n";
 
