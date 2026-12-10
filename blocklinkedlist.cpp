@@ -12,6 +12,21 @@ LinkedList::LinkedList(Header* front, size_t size, uint16_t start_address, bool 
 
 }
 
+
+void LinkedList::updateList(Header* node) {
+    //update the addresses of the linked list after inserting and deleting
+    node ->start_address = 0;
+    Header* curr = node; 
+    
+    while(curr -> next != nullptr) {
+        int prev_size = curr -> size;
+        int prev_address = curr -> start_address;
+        curr = curr -> next; 
+        curr -> start_address = prev_address + prev_size;
+    }
+
+}
+
 void LinkedList::insert(Header* node){
     //inserting a new element in the linked list  
 
@@ -41,6 +56,7 @@ void LinkedList::insert(Header* node){
 
     }
 
+    updateList(head);
 
 }
 
@@ -92,6 +108,9 @@ void LinkedList::remove(uint16_t index){
         to_delete = nullptr;
         curr = prev -> next; 
     }
+
+    updateList(head);
+
 
 }
 
@@ -145,7 +164,6 @@ uint16_t LinkedList::findFirstFit(int list_size) {
             std::cout << "\n\nCurrent Start Address: " << curr->start_address << "\n\n";
             return curr->start_address;
         }
-        curr->next->start_address = curr->start_address + curr->size; 
         curr = curr-> next;
         std::cout<< "\n\n\n\n" << " NEW CURR ADDRESS " << curr <<  " With Start Address " << curr->start_address << "\n\n\n\n";
 

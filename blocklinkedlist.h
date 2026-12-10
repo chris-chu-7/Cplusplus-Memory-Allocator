@@ -23,6 +23,7 @@ class LinkedList {
         void remove(uint16_t index);
         void mergeBlocks();
         void printList(); 
+        void updateList(Header* node);
         uint16_t findFirstFit(int list_size);
         bool doesBlockExist(uint16_t start_address);
 

@@ -15,6 +15,8 @@ HA::heapallocator::heapallocator(){
     buffer_list = new ::LinkedList(front, front_size, front_start_address,  front_list_is_free);
 }
 
+
+
 void HA::heapallocator::my_malloc(size_t size) {
 
     std::cout << "Allocating " << std::dec << size << " bytes from buffer array... \n";
@@ -39,6 +41,8 @@ void HA::heapallocator::my_malloc(size_t size) {
 
 
     std::cout << "Block of size " << size << " successfully allocated. \n";
+
+
     buffer_list -> printList();
 
 }
@@ -65,6 +69,7 @@ void HA::heapallocator::my_free(uint16_t ptr) {
 
     }
     
+
     buffer_list -> printList();
 
 
