@@ -151,11 +151,6 @@ uint16_t LinkedList::findFirstFit(int list_size) {
     std::cout << "[TRACKING] findFirstFit head address is the following: " << head << "\n";
 
     Header* curr = head; 
-  /*
-    if ((curr ->next == nullptr) && (curr -> is_free == true)) {
-        return curr -> start_address;
-    }
-    */
 
 
     while(curr != nullptr) {
@@ -165,7 +160,7 @@ uint16_t LinkedList::findFirstFit(int list_size) {
             return curr->start_address;
         }
         curr = curr-> next;
-        std::cout<< "\n\n\n\n" << " NEW CURR ADDRESS " << curr <<  " With Start Address " << curr->start_address << "\n\n\n\n";
+        std::cout<< "\n\n\n\n" << " NEW CURR ADDRESS " << curr <<  " With Start Address " << curr->start_address << "\n";
 
     }
 
@@ -177,7 +172,7 @@ bool LinkedList::doesBlockExist(uint16_t start_address) {
     Header* curr = head; 
     while(curr != nullptr) {
             // if the size is greater than padding + data size return the index 
-            if((curr -> is_free == true) && (curr -> start_address == start_address)){
+            if((curr -> is_free == false) && (curr -> start_address == start_address)){
                 return true;
             }
             curr = curr-> next;
@@ -201,7 +196,7 @@ void LinkedList::printList(){
         }
         curr = curr -> next;
     }
-    std::cout << "\n";
+    std::cout << "\n\n\n\n";
 }
 
 

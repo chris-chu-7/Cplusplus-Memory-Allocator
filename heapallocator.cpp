@@ -27,7 +27,7 @@ void HA::heapallocator::my_malloc(size_t size) {
     //allocation logic
     //Implement first fit allocation -> find the first node in the linked list with a free size
     uint16_t first_fit_index = buffer_list -> findFirstFit(size);
-    std :: cout << "First fit index " << static_cast<std::int16_t>(first_fit_index) << "\n\n\n";
+    std :: cout << "First fit index " << static_cast<std::int16_t>(first_fit_index) << "\n";
     //element to insert
 
     Header *node = new Header(); 
@@ -37,7 +37,7 @@ void HA::heapallocator::my_malloc(size_t size) {
 
 
     buffer_list -> insert(node);
-    std :: cout << "Start Address " << static_cast<std::int16_t>(node -> start_address) << "\n\n\n";
+    std :: cout << "Start Address " << static_cast<std::int16_t>(node -> start_address) << "\n";
 
 
     std::cout << "Block of size " << size << " successfully allocated. \n";
@@ -62,7 +62,7 @@ void HA::heapallocator::my_free(uint16_t ptr) {
 
         //merge the free blocks together/coalescing 
         buffer_list -> mergeBlocks();
-        std::cout << "Memory block with address" <<std::hex << static_cast<int> (ptr) << "Successfully freed. \n";
+        std::cout << "Memory block with address 0x" <<std::hex << static_cast<int> (ptr) << " successfully freed. \n";
 
     } else {
         std::cout << "Not able to free memory. Exiting method now.  \n";
