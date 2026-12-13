@@ -56,6 +56,8 @@ void LinkedList::insert(Header* node){
 
     }
 
+    //update the size of the list when inserting item 
+    
     updateList(head);
 
 }
@@ -159,8 +161,8 @@ uint16_t LinkedList::findFirstFit(int list_size) {
             std::cout << "\n\nCurrent Start Address: " << curr->start_address << "\n\n";
             return curr->start_address;
         }
+
         curr = curr-> next;
-        std::cout<< "\n\n\n\n" << " NEW CURR ADDRESS " << curr <<  " With Start Address " << curr->start_address << "\n";
 
     }
 

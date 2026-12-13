@@ -13,6 +13,10 @@ HA::heapallocator::heapallocator(){
     uint16_t front_start_address = 0x00; 
     bool front_list_is_free = 1; 
     buffer_list = new ::LinkedList(front, front_size, front_start_address,  front_list_is_free);
+
+    std::cout << "Heap Initialized."  << "\n---------------------\n\n";
+    buffer_list -> printList();
+
 }
 
 
@@ -27,6 +31,12 @@ void HA::heapallocator::my_malloc(size_t size) {
     //allocation logic
     //Implement first fit allocation -> find the first node in the linked list with a free size
     uint16_t first_fit_index = buffer_list -> findFirstFit(size);
+
+    if(static_cast<std::int16_t>(first_fit_index)== -1) {
+        std::cout << "Not able to malloc() memory. Exiting method now.  \n\n\n\n";
+        return;
+    }
+
     std :: cout << "First fit index " << static_cast<std::int16_t>(first_fit_index) << "\n";
     //element to insert
 
@@ -37,9 +47,13 @@ void HA::heapallocator::my_malloc(size_t size) {
 
 
     buffer_list -> insert(node);
+
+    if (node -> next != nullptr) {
+        node -> next -> size -= node -> size;
+    }
+    
+    
     std :: cout << "Start Address " << static_cast<std::int16_t>(node -> start_address) << "\n";
-
-
     std::cout << "Block of size " << size << " successfully allocated. \n";
 
 
