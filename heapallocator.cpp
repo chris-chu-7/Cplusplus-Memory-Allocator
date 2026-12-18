@@ -21,7 +21,7 @@ HA::heapallocator::heapallocator(){
 
 
 
-void HA::heapallocator::my_malloc(size_t size) {
+bool HA::heapallocator::my_malloc(size_t size) {
 
     std::cout << "Allocating " << std::dec << size << " bytes from buffer array... \n";
     unsigned long header_size = sizeof(Header);
@@ -34,7 +34,7 @@ void HA::heapallocator::my_malloc(size_t size) {
 
     if(static_cast<std::int16_t>(first_fit_index)== -1) {
         std::cout << "Not able to malloc() memory. Exiting method now.  \n\n\n\n";
-        return;
+        return false;
     }
 
     std :: cout << "First fit index " << static_cast<std::int16_t>(first_fit_index) << "\n";
@@ -58,10 +58,11 @@ void HA::heapallocator::my_malloc(size_t size) {
 
 
     buffer_list -> printList();
+    return true;
 
 }
 
-void HA::heapallocator::my_free(uint16_t ptr) {
+bool HA::heapallocator::my_free(uint16_t ptr) {
     std::cout << "Attempting to Free memory block ... \n";
     //free logic 
 
@@ -80,11 +81,12 @@ void HA::heapallocator::my_free(uint16_t ptr) {
 
     } else {
         std::cout << "Not able to free memory. Exiting method now.  \n";
-
+        return false;
     }
     
 
     buffer_list -> printList();
+    return true;
 
 
 }
